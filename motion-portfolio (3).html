@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion Portfolio: Distance, Displacement, Reference Point</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--ink:#0B1F4B;--c:#2F5BFF;--t:#E6ECFF;--mark:#FFC93C}
+*{box-sizing:border-box}
+body{margin:0;background:#8f9db3;font-family:'Literata',Georgia,serif;color:var(--ink)}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--ink);color:#fff;font:600 14px 'Bricolage Grotesque',sans-serif}
+.bar span{opacity:.8;font-weight:500;margin-right:auto}
+button{font:700 13px 'Bricolage Grotesque',sans-serif;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;background:var(--mark);color:var(--ink)}
+button.alt{background:#fff}
+button:focus-visible{outline:3px solid #2F5BFF;outline-offset:2px}
+#wrap{width:794px;margin:0 auto;padding:20px 0 60px}
+.pbar>div{display:flex;gap:8px}.pbar button{padding:6px 11px}.pbar button.dl{background:#fff}.pbar{display:flex;justify-content:space-between;align-items:center;margin:20px 0 6px;color:#fff;font:600 13px 'Bricolage Grotesque',sans-serif}
+.page{width:794px;height:1123px;position:relative;overflow:hidden;padding:78px 56px 70px;background:#F7FAFF}
+.page>*{position:relative;z-index:1}
+.page>.deco{position:absolute;z-index:0;left:0;top:0}
+.page>.foot{position:absolute;left:56px;right:56px;bottom:24px;display:flex;justify-content:space-between;align-items:center;font:600 13px 'Bricolage Grotesque';color:var(--c);z-index:2}
+.foot b{background:var(--c);color:#fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:14px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.02;letter-spacing:-.02em}
+h1{font-size:68px;font-weight:800;color:#fff}
+h2{font-size:54px;font-weight:800;color:var(--c)}
+h3{font-size:19px;font-weight:800;margin:0 0 6px;color:var(--c)}
+p,li,td,th{font-size:15px;line-height:1.55;margin:6px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.glyph{font:800 96px/0.9 'Bricolage Grotesque';color:var(--c);opacity:.22}
+.sub{font:600 21px 'Bricolage Grotesque';margin:6px 0 0;color:var(--ink)}
+.def{background:var(--t);border-left:8px solid var(--c);padding:14px 18px;border-radius:0 10px 10px 0;font-weight:600;font-size:17px;margin:14px 0}
+.f{display:inline-block;font:700 23px 'Bricolage Grotesque';background:var(--c);color:#fff;padding:8px 20px;border-radius:8px;margin:6px 0 4px}
+.slot{position:relative;border:2px dashed var(--c);background:var(--t);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--c);font:700 14px 'Bricolage Grotesque';cursor:pointer;overflow:hidden;margin:12px 0}
+.slot .pic{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+.slot[data-fit=contain] .pic{background-size:contain}
+.slot .x{position:absolute;top:6px;right:6px;z-index:2;padding:3px 9px;background:#fff;color:var(--ink)}
+.slot.has{border:2px solid var(--c)}
+.cap{font-style:italic;font-size:13px;color:#51608a;margin:0 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.ex{background:#fff;border:2px solid var(--c);border-radius:12px;padding:14px 16px}
+.kp{background:var(--c);color:#fff;border-radius:12px;padding:14px 16px}
+.kp h3{color:var(--mark)}
+.kp ul{margin:0;padding-left:18px}.kp li{color:#fff;font-size:14.5px}
+.line{border-bottom:2px solid rgba(11,31,75,.55);padding:3px 0;margin:10px 0;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;border-radius:10px;overflow:hidden}
+th,td{border:2px solid var(--ink);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff;font-family:'Bricolage Grotesque'}
+tr:nth-child(even) td{background:var(--t)}
+.tocrow{display:flex;align-items:center;gap:18px;background:var(--t);border-radius:12px;margin-bottom:12px;overflow:hidden;height:84px}
+.tocrow b.sm{font-size:24px}.tocrow b{width:84px;height:84px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font:800 34px 'Bricolage Grotesque'}
+.tocrow h3{font-size:24px;margin:0}.tocrow p{margin:2px 0 0;font-size:14px}
+.prof{display:grid;grid-template-columns:236px 1fr;gap:24px;align-items:start}
+.pt{width:236px;height:315px;margin:0;border-width:4px}
+table.sm th,table.sm td{font-size:13.5px;line-height:1.4;padding:7px 10px}
+/* cover */
+.cover{padding:0}
+.cover .foot{display:none}
+.cover .hero{position:absolute;left:0;right:0;top:44px;bottom:12px;margin:0;height:auto}
+.hero .bg{position:absolute;inset:0;margin:0;border:0;border-radius:0;background:#0B1F4B;color:#fff;align-items:center;justify-content:center;padding:14px 20px}
+.hero .ov{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,31,75,.35),rgba(11,31,75,.15) 35%,rgba(11,31,75,.92))}
+.hero .logo{position:absolute;top:34px;width:112px;height:112px;margin:0;background:#fff;border:3px solid #fff;border-radius:14px;z-index:4;font-size:13px;color:#0B1F4B;box-shadow:0 6px 18px rgba(11,31,75,.3)}
+.hero .l1{right:176px}.hero .l2{right:48px}
+.hero .logo.has{border:3px solid #fff}
+.hero .ttl{position:absolute;left:56px;bottom:90px;width:660px;z-index:3}
+.hero .ttl h1{font-size:104px}
+.hero .ttl .sub{color:#FFC93C;font-size:26px;margin-top:18px}
+.blk.box{overflow:hidden}
+.blk:hover{outline:1px dashed rgba(36,87,245,.7);outline-offset:2px}
+.page .sel{position:absolute;border:2px solid #2F5BFF;pointer-events:none;z-index:50}
+.sel>div{position:absolute;pointer-events:auto;touch-action:none}
+.sel .h8{width:13px;height:13px;background:#fff;border:2px solid #2F5BFF;border-radius:3px}
+.sel .grip{background:#2F5BFF;color:#fff;font:700 12px 'Bricolage Grotesque',sans-serif;padding:4px 10px;border-radius:6px;cursor:move;user-select:none;white-space:nowrap}
+.page.cur{box-shadow:0 0 0 4px #FFC93C}
+.bar{flex-direction:column;align-items:stretch;gap:8px}
+.bar .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar .r label{font-size:12px;display:flex;align-items:center;gap:4px}
+.bar input[type=color]{width:30px;height:26px;padding:0;border:0;background:none}
+.bar button.t{background:#fff}
+.bar .sep{width:1px;height:22px;background:rgba(255,255,255,.35)}
+[contenteditable]:hover{outline:2px dotted var(--c);outline-offset:3px}
+[contenteditable]:focus{outline:2px solid var(--c);outline-offset:3px}
+.exporting [contenteditable]{outline:none!important}
+.exporting .x,.exporting .sel{display:none}.exporting .page.cur{box-shadow:none}.exporting .blk:hover{outline:none}
+.exporting .slot:not(.has){border-color:transparent;background:transparent}
+.exporting .slot:not(.has) span{visibility:hidden}
+.exporting .hero .bg:not(.has){background:#0B1F4B}
+.exporting .hero .logo:not(.has){background:#fff;border-color:#fff}
+@media print{.bar,.pbar{display:none}body{background:#fff}#wrap{padding:0}.page{page-break-after:always}@page{size:A4;margin:0}}
+button:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<div class="bar">
+ <div class="r"><span>Click an item to select it. Drag it to move, drag the square handles to resize. Click a selected image box again to choose a picture. New items go on the page you last clicked.</span><button id="undo" class="alt" disabled>Undo</button><button id="redo" class="alt" disabled>Redo</button><button id="addp" class="alt">Add blank page</button><button id="all">Save all pages as PNG</button></div>
+ <div class="r tools">
+  <button class="t" data-a="heading">+ Heading</button><button class="t" data-a="text">+ Text</button><button class="t" data-a="image">+ Image box</button><button class="t" data-a="box">+ Box</button><button class="t" data-a="color">+ Color box</button><span class="sep"></span>
+  <button class="t" data-a="dup">Duplicate item</button><button class="t" data-a="del">Delete item</button><button class="t" data-a="front">Bring front</button><button class="t" data-a="back">Send back</button><span class="sep"></span>
+  <button class="t" data-a="fm">A−</button><button class="t" data-a="fp">A+</button>
+  <label>Fill <input type="color" id="fill" value="#2F5BFF"></label><label>Text <input type="color" id="tcol" value="#0B1F4B"></label>
+ </div>
+</div>
+<div id="wrap">
+
+<section class="page cover" data-c="#0B1F4B" style="--c:#2F5BFF;--t:#E6ECFF">
+ <div class="hero">
+  <div class="slot bg"><span>+ Background image (click or drop)</span></div>
+  <div class="ov"></div>
+  <div class="slot logo l1" data-fit="contain"><span>+ Logo 1</span></div>
+  <div class="slot logo l2" data-fit="contain"><span>+ Logo 2</span></div>
+  <div class="ttl"><h1>Motion<br>on a line</h1><p class="sub">Distance, Displacement, and Reference Point</p></div>
+ </div>
+</section>
+
+<section class="page" data-c="#0B1F4B" style="--c:#0B1F4B;--t:#E7ECF8">
+ <div class="head"><div><h2>Table of Contents</h2><p class="sub">What is inside this portfolio</p></div></div>
+ <div class="tocrow" data-sec="intro" style="--c:#00A6C7;--t:#DDF6FB"><b>3</b><div><h3>Introduction</h3><p>Why I made this portfolio</p></div></div>
+ <div class="tocrow" data-sec="lp" style="--c:#2F5BFF;--t:#E6ECFF"><b>4</b><div><h3>Lesson Plan</h3><p>Objectives, materials, and procedure</p></div></div>
+ <div class="tocrow" data-sec="narr" style="--c:#F0447C;--t:#FFE6EE"><b>6</b><div><h3>Demo-Teaching Narrative</h3><p>How my demonstration went</p></div></div>
+ <div class="tocrow" data-sec="pd" style="--c:#FF8A1F;--t:#FFEBD6"><b>7</b><div><h3>Post Demo Critiquing</h3><p>Feedback and my action plan</p></div></div>
+ <div class="tocrow" data-sec="rt" style="--c:#12A370;--t:#DDF6EB"><b>9</b><div><h3>My Resource Teacher</h3><p>The teacher who guided me</p></div></div>
+ <div class="tocrow" data-sec="pdoc" style="--c:#7A4DFF;--t:#ECE5FF"><b>10</b><div><h3>Photo Documentations</h3><p>Pictures from the demonstration</p></div></div>
+ <div class="tocrow" data-sec="about" style="--c:#0B1F4B;--t:#E7ECF8"><b>12</b><div><h3>About Me</h3><p>Who I am as a future teacher</p></div></div>
+</section>
+
+<section class="page" data-sec="intro" data-name="Introduction" data-c="#00A6C7" style="--c:#00A6C7;--t:#DDF6FB">
+ <div class="head"><div><h2>Introduction</h2><p class="sub">Why I made this portfolio</p></div><div class="glyph">O</div></div>
+ <p class="def">This portfolio records my demonstration teaching on Distance, Displacement, and Reference Point.</p>
+ <p>Write a short introduction here. Tell the reader who you are, where the demonstration took place, which class you taught, and why these three ideas matter in studying motion.</p>
+ <div class="slot" style="height:340px"><span>+ Photo of you, the class, or the school</span></div>
+ <p class="cap">Caption: write where and when this photo was taken.</p>
+ <div class="two"><div class="ex"><h3>Topic</h3><p>Distance, Displacement, and Reference Point</p><p>Subject and grade level: ____________</p></div>
+ <div class="kp"><h3>Purpose</h3><ul><li>Show how I planned the lesson</li><li>Reflect on how I taught it</li><li>Record what I learned</li></ul></div></div>
+</section>
+
+<section class="page" data-sec="lp" data-name="Lesson Plan" data-c="#2F5BFF" style="--c:#2F5BFF;--t:#E6ECFF">
+ <div class="head"><div><h2>Lesson Plan</h2><p class="sub">Add a picture of your lesson plan</p></div><div class="glyph">Δx</div></div>
+ <div class="slot" style="height:835px;margin:6px 0"><span>+ Lesson plan image (one per page)</span></div>
+ <p class="cap">Caption (optional)</p>
+</section>
+
+<section class="page" data-sec="lp" data-name="Lesson Plan" data-c="#2F5BFF" style="--c:#2F5BFF;--t:#E6ECFF">
+ <div class="head"><div><h2>Lesson Plan</h2><p class="sub">Add a picture of your lesson plan</p></div><div class="glyph">Δx</div></div>
+ <div class="slot" style="height:835px;margin:6px 0"><span>+ Lesson plan image (one per page)</span></div>
+ <p class="cap">Caption (optional)</p>
+</section>
+
+<section class="page" data-sec="narr" data-name="Demo-Teaching Narrative" data-c="#F0447C" style="--c:#F0447C;--t:#FFE6EE">
+ <div class="head"><div><h2>Demo-Teaching Narrative</h2><p class="sub">What happened in my class</p></div><div class="glyph">d</div></div>
+ <div class="ex" style="margin-bottom:12px"><h3>Before the lesson</h3><p>Describe how you prepared: the room, materials, and your feelings before starting.</p></div>
+ <div class="ex" style="margin-bottom:12px"><h3>During the lesson</h3><p>Tell the story of the lesson from motivation to evaluation. Mention what the students said and did, and any moment that surprised you.</p></div>
+ <div class="ex"><h3>After the lesson</h3><p>Describe how the class ended and what you noticed about student understanding.</p></div>
+ <div class="slot" style="height:330px"><span>+ Photo of the demonstration</span></div>
+ <p class="cap">Caption: describe what is happening in this photo.</p>
+ <div class="kp"><h3>One sentence summary</h3><p style="color:#fff">Write the main thing you want to remember from this demonstration.</p></div>
+</section>
+
+<section class="page" data-sec="pd" data-name="Post Demo Critiquing" data-c="#FF8A1F" style="--c:#FF8A1F;--t:#FFEBD6">
+ <div class="head"><div><h2>Post Demo Critiquing</h2><p class="sub">Photo with comments</p></div><div class="glyph">±</div></div>
+ <div class="slot" style="height:440px;margin:6px 0"><span>+ Photo of the critiquing session</span></div>
+ <p class="cap">Caption</p>
+ <p class="def">Critic teacher’s main comment: write the most important feedback you received.</p>
+ <div class="two">
+  <div class="ex"><h3>Strengths</h3><ul style="padding-left:18px;margin:0"><li>Strength 1</li><li>Strength 2</li><li>Strength 3</li></ul></div>
+  <div class="kp" style="background:#FF8A1F"><h3 style="color:#0B1F4B">Areas to improve</h3><ul><li style="color:#0B1F4B">Area 1</li><li style="color:#0B1F4B">Area 2</li><li style="color:#0B1F4B">Area 3</li></ul></div>
+ </div>
+</section>
+
+<section class="page" data-sec="pd" data-name="Post Demo Critiquing" data-c="#FF8A1F" style="--c:#FF8A1F;--t:#FFEBD6">
+ <div class="head"><div><h2>Post Demo Critiquing</h2><p class="sub">Photos only</p></div><div class="glyph">±</div></div>
+ <div class="slot" style="height:400px;margin:6px 0 4px"><span>+ Image 1</span></div><p class="cap">Caption (optional)</p>
+ <div class="slot" style="height:400px;margin:6px 0 4px"><span>+ Image 2</span></div><p class="cap">Caption (optional)</p>
+</section>
+
+<section class="page" data-sec="rt" data-name="My Resource Teacher" data-c="#12A370" style="--c:#12A370;--t:#DDF6EB">
+ <div class="head"><div><h2>My Resource Teacher</h2><p class="sub">The teacher who guided me</p></div><div class="glyph">A+</div></div>
+ <div class="prof">
+  <div class="slot pt"><span>+ Portrait photo<br>(3:4)</span></div>
+  <div>
+   <p class="line"><b>Name:</b> </p><p class="line"><b>Position:</b> </p><p class="line"><b>School:</b> </p><p class="line"><b>Years of service:</b> </p><p class="line"><b>Subject handled:</b> </p>
+  </div>
+ </div>
+ <p class="def">How my resource teacher helped me: write a short statement here.</p>
+ <div class="two"><div class="ex"><h3>What I learned from my teacher</h3><p>Write about lessons on teaching, classroom management, or values.</p></div>
+ <div class="kp"><h3>Words of advice</h3><p style="color:#fff">Write a piece of advice your resource teacher gave you.</p></div></div>
+ <div class="slot" style="height:200px"><span>+ Photo with your resource teacher</span></div>
+ <p class="cap">Caption</p>
+</section>
+
+<section class="page" data-sec="pdoc" data-name="Photo Documentations" data-c="#7A4DFF" style="--c:#7A4DFF;--t:#ECE5FF">
+ <div class="head"><div><h2>Photo Documentations</h2><p class="sub">Pictures from the demonstration</p></div><div class="glyph">fig</div></div>
+ <div class="two" style="gap:14px 18px">
+  <div><div class="slot" style="height:235px;margin:0 0 4px"><span>+ Photo 1</span></div><p class="cap">Caption 1</p></div>
+  <div><div class="slot" style="height:235px;margin:0 0 4px"><span>+ Photo 2</span></div><p class="cap">Caption 2</p></div>
+  <div><div class="slot" style="height:235px;margin:0 0 4px"><span>+ Photo 3</span></div><p class="cap">Caption 3</p></div>
+  <div><div class="slot" style="height:235px;margin:0 0 4px"><span>+ Photo 4</span></div><p class="cap">Caption 4</p></div>
+  <div><div class="slot" style="height:235px;margin:0 0 4px"><span>+ Photo 5</span></div><p class="cap">Caption 5</p></div>
+  <div><div class="slot" style="height:235px;margin:0 0 4px"><span>+ Photo 6</span></div><p class="cap">Caption 6</p></div>
+ </div>
+</section>
+
+<section class="page" data-sec="pdoc" data-name="Photo Documentations" data-c="#7A4DFF" style="--c:#7A4DFF;--t:#ECE5FF">
+ <div class="head"><div><h2>Photo Documentations</h2><p class="sub">Larger photos</p></div><div class="glyph">fig</div></div>
+ <div class="two" style="gap:10px 18px">
+  <div><div class="slot" style="height:400px;margin:0 0 4px"><span>+ Photo 1</span></div><p class="cap">Caption 1</p></div>
+  <div><div class="slot" style="height:400px;margin:0 0 4px"><span>+ Photo 2</span></div><p class="cap">Caption 2</p></div>
+  <div><div class="slot" style="height:400px;margin:0 0 4px"><span>+ Photo 3</span></div><p class="cap">Caption 3</p></div>
+  <div><div class="slot" style="height:400px;margin:0 0 4px"><span>+ Photo 4</span></div><p class="cap">Caption 4</p></div>
+ </div>
+</section>
+
+<section class="page" data-sec="about" data-name="About Me" data-c="#0B1F4B" style="--c:#0B1F4B;--t:#E7ECF8">
+ <div class="head"><div><h2>About Me</h2><p class="sub">Who I am as a future teacher</p></div><div class="glyph">me</div></div>
+ <div class="prof">
+  <div class="slot pt"><span>+ Your portrait<br>(3:4)</span></div>
+  <div>
+   <p class="line"><b>Name:</b> </p><p class="line"><b>Course and year:</b> </p><p class="line"><b>School:</b> </p><p class="line"><b>Email:</b> </p><p class="line"><b>Hobbies:</b> </p>
+  </div>
+ </div>
+ <p class="def">Write one sentence that describes you as a teacher.</p>
+ <p>Write a short paragraph about yourself: where you come from, why you chose teaching, and what you hope to achieve in the classroom.</p>
+ <div class="two"><div class="ex"><h3>My teaching philosophy</h3><p>Write what you believe about how students learn best.</p></div>
+ <div class="kp" style="background:#0B1F4B"><h3>My strengths</h3><ul><li>Strength 1</li><li>Strength 2</li><li>Strength 3</li></ul></div></div>
+</section>
+</div>
+<script>
+var wrap=document.getElementById('wrap'),sel=null,cur=null,drag=null,IMG={},IMGN=0,hist=[],hi=-1,busy=false,tm;
+function Z(){return parseFloat(wrap.style.zoom)||1}
+function pages(){return wrap.querySelectorAll('.page')}
+function rm(e){e.remove()}
+function deco(p){
+ var c=p.dataset.c,g='',r='',i,h;
+ for(i=0;i<=794;i+=32)g+='M'+i+' 44V1123';
+ for(i=44;i<=1123;i+=32)g+='M0 '+i+'H794';
+ for(i=0;i<=794;i+=8){h=i%80==0?24:(i%40==0?16:9);r+='M'+i+' 44v-'+h}
+ var t='';for(i=0;i<794;i+=80)t+='<text x="'+(i+5)+'" y="15" fill="#fff" font-family="Arial,sans-serif" font-size="10" font-weight="700">'+(i/80)+'</text>';
+ var d=document.createElement('div');
+ d.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123" viewBox="0 0 794 1123"><path d="'+g+'" stroke="#DCE6F5" stroke-width="1" fill="none"/><rect width="794" height="44" fill="'+c+'"/><path d="'+r+'" stroke="#fff" stroke-width="1.6" fill="none"/>'+t+'<rect y="1111" width="794" height="12" fill="'+c+'"/></svg>';
+ var v=d.firstChild;v.setAttribute('class','deco');p.prepend(v);
+}
+function addX(s){
+ if(s.querySelector('.x'))return;
+ var x=document.createElement('button');x.className='x';x.textContent='Remove';
+ x.onclick=function(e){e.stopPropagation();var pc=s.querySelector('.pic');if(pc)pc.remove();s.classList.remove('has');x.remove();s._inp.value='';commit()};
+ s.appendChild(x);
+}
+function slot(s){
+ s.querySelectorAll('input,.x').forEach(rm);
+ var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.hidden=true;s.appendChild(inp);s._inp=inp;
+ if(s.querySelector('.pic'))addX(s);
+ function load(f){if(!f||!f.type.startsWith('image/'))return;var r=new FileReader();r.onload=function(){
+  var o=s.querySelector('.pic');if(o)o.remove();var im=document.createElement('div');im.className='pic';var id='i'+(++IMGN);IMG[id]=r.result;im.dataset.img=id;im.style.backgroundImage='url("'+r.result+'")';s.prepend(im);s.classList.add('has');addX(s);commit();
+ };r.readAsDataURL(f)}
+ inp.onchange=function(){load(inp.files[0])};
+ s.ondragover=function(e){e.preventDefault()};
+ s.ondrop=function(e){e.preventDefault();load(e.dataTransfer.files[0])};
+}
+function editable(r){
+ r.querySelectorAll('h1,h2,h3,p,td,th,li,.f,.glyph').forEach(function(e){e.contentEditable='true'});
+ if(r.matches('h1,h2,h3,p,.f,.glyph'))r.contentEditable='true';
+}
+var TXT='h1,h2,h3,p,.f,.glyph,.ttl';
+function flatten(p){
+ var pr=p.getBoundingClientRect(),list=[],conts=[];
+ if(p.classList.contains('cover')){p.querySelectorAll('.hero>.bg,.hero>.logo').forEach(function(x){x.classList.add('blk','box')});p.querySelectorAll('.hero>.ttl').forEach(function(x){x.classList.add('blk')});return}
+ p.querySelectorAll('.ov').forEach(rm);
+ (function walk(par,head,def){[].slice.call(par.children).forEach(function(e){
+  var c=e.tagName==='DIV'&&(!e.className||/\b(two|prof|head|hero)\b/.test(e.className));
+  var h=head||e.classList.contains('head'),d=def||e.classList.contains('def');
+  if(c){conts.push(e);walk(e,h,d)}
+  else{var r=e.getBoundingClientRect();list.push({e:e,x:r.left-pr.left,y:r.top-pr.top,w:r.width,h:r.height,hd:h,df:d||e.classList.contains('def')})}
+ })})(p,false,false);
+ list.forEach(function(o){
+  var e=o.e;e.classList.add('blk');if(o.hd)e.classList.add('tb');if(o.df)e.classList.add('tb','tdef');
+  var txt=e.matches(TXT)&&!e.matches('.def');
+  e.style.margin='0';e.style.position='absolute';e.style.left=Math.round(o.x)+'px';e.style.top=Math.round(o.y)+'px';e.style.width=Math.round(o.w)+'px';
+  if(txt)e.style.minHeight=Math.round(o.h)+'px';else{e.classList.add('box');e.style.height=Math.round(o.h)+'px'}
+  p.appendChild(e);
+ });
+ conts.forEach(rm);
+}
+/* selection */
+var DIRS={nw:[0,0,'nwse'],n:[50,0,'ns'],ne:[100,0,'nesw'],e:[100,50,'ew'],se:[100,100,'nwse'],s:[50,100,'ns'],sw:[0,100,'nesw'],w:[0,50,'ew']};
+function desel(){document.querySelectorAll('.sel').forEach(rm);sel=null}
+function place(){
+ if(!sel)return;var o=sel.parentElement.querySelector('.sel');if(!o)return;
+ o.style.left=sel.offsetLeft+'px';o.style.top=sel.offsetTop+'px';o.style.width=sel.offsetWidth+'px';o.style.height=sel.offsetHeight+'px';
+ var g=o.querySelector('.grip'),low=sel.offsetTop<36;g.style.top=low?'4px':'-30px';g.style.left=low?'4px':'-2px';
+}
+function select(b){
+ if(sel!==b){desel();sel=b;var o=document.createElement('div');o.className='sel';o.innerHTML='<div class="grip">✥ Move</div>';
+  Object.keys(DIRS).forEach(function(k){var d=DIRS[k],h=document.createElement('div');h.className='h8';h.dataset.d=k;h.style.cssText='left:calc('+d[0]+'% - 8px);top:calc('+d[1]+'% - 8px);cursor:'+d[2]+'-resize';o.appendChild(h)});
+  b.parentElement.appendChild(o)}
+ place();
+}
+function setSize(el,w,h){el.style.width=w+'px';if(el.classList.contains('box'))el.style.height=h+'px';else el.style.minHeight=h+'px'}
+function norm(el){var l=el.offsetLeft,t=el.offsetTop,w=el.offsetWidth,h=el.offsetHeight;el.style.right='auto';el.style.bottom='auto';el.style.left=l+'px';el.style.top=t+'px';el.style.width=w+'px';if(el.classList.contains('box'))el.style.height=h+'px'}
+function start(e,mode,el,pick){norm(el);drag={mode:mode,x:e.clientX,y:e.clientY,l:el.offsetLeft,t:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight,el:el,moved:false,pick:pick};e.preventDefault()}
+wrap.addEventListener('pointerdown',function(e){
+ var pg=e.target.closest('.page');
+ if(pg){if(cur)cur.classList.remove('cur');cur=pg;pg.classList.add('cur')}
+ if(e.target.closest('.pbar')||e.target.closest('button.x'))return;
+ var hd=e.target.closest('.h8');if(hd&&sel){start(e,hd.dataset.d,sel);return}
+ if(e.target.closest('.grip')&&sel){start(e,'move',sel);return}
+ var b=e.target.closest('.blk');
+ if(!b){desel();return}
+ var was=(b===sel);select(b);
+ if(!e.target.closest('[contenteditable="true"]'))start(e,'move',b,was&&b.classList.contains('slot'));
+});
+document.addEventListener('pointermove',function(e){
+ if(!drag)return;var dx=(e.clientX-drag.x)/Z(),dy=(e.clientY-drag.y)/Z();
+ if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<4)return;drag.moved=true;
+ var el=drag.el,m=drag.mode;
+ if(m==='move'){el.style.left=Math.round(drag.l+dx)+'px';el.style.top=Math.round(drag.t+dy)+'px'}
+ else{var l=drag.l,t=drag.t,w=drag.w,h=drag.h;
+  if(m.indexOf('e')>-1)w=Math.max(24,drag.w+dx);
+  if(m.indexOf('s')>-1)h=Math.max(16,drag.h+dy);
+  if(m.indexOf('w')>-1){w=Math.max(24,drag.w-dx);l=drag.l+drag.w-w}
+  if(m.indexOf('n')>-1){h=Math.max(16,drag.h-dy);t=drag.t+drag.h-h}
+  el.style.left=Math.round(l)+'px';el.style.top=Math.round(t)+'px';setSize(el,Math.round(w),Math.round(h))}
+ place();
+});
+document.addEventListener('pointerup',function(){
+ if(!drag)return;var d=drag;drag=null;
+ if(!d.moved&&d.pick&&d.el._inp)d.el._inp.click();if(d.moved)commit();place();
+});
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&!e.altKey){var kz=e.key.toLowerCase();
+  if(kz==='z'&&e.target.tagName!=='INPUT'){e.preventDefault();clearTimeout(tm);commit();if(e.shiftKey)redo();else undo();return}
+  if(kz==='y'&&e.target.tagName!=='INPUT'){e.preventDefault();redo();return}}
+ var a=document.activeElement;if(a&&(a.isContentEditable||a.tagName==='INPUT'))return;
+ if(e.key==='Escape'){desel();return}
+ if(!sel)return;
+ if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();var x=sel;desel();x.remove();commit();return}
+ var st=e.shiftKey?10:1,k={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+ if(k){e.preventDefault();sel.style.left=(sel.offsetLeft+k[0])+'px';sel.style.top=(sel.offsetTop+k[1])+'px';place();commit()}
+});
+/* current page */
+var st;
+function barH(){return document.querySelector('.bar').offsetHeight}
+function overlap(p){var r=p.getBoundingClientRect();return Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,barH()))}
+function mostVisible(){var b=null,m=-1;pages().forEach(function(p){var o=overlap(p);if(o>m){m=o;b=p}});return b}
+function setCur(p){if(cur)cur.classList.remove('cur');cur=p;if(p)p.classList.add('cur')}
+function targetPage(){var p=cur;if(!p||!p.isConnected||overlap(p)<150)p=mostVisible();setCur(p);return p}
+function visTop(p){var r=p.getBoundingClientRect(),sc=r.height/p.offsetHeight||1;return Math.min(900,Math.max(60,Math.round((barH()-r.top)/sc)+30))}
+addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var p=mostVisible();if(p&&p!==cur)setCur(p)},120)});
+/* toolbar */
+function addEl(kind){
+ var p=targetPage(),el,off=(p.querySelectorAll('.blk').length%8)*18,y0=visTop(p);
+ if(kind==='heading'){el=document.createElement('h2');el.textContent='New heading';el.style.fontSize='34px';el.style.width='420px'}
+ else if(kind==='text'){el=document.createElement('p');el.textContent='New text. Click to edit.';el.style.width='320px'}
+ else if(kind==='image'){el=document.createElement('div');el.className='slot box';el.innerHTML='<span>+ Image</span>';el.style.width='260px';el.style.height='200px'}
+ else if(kind==='box'){el=document.createElement('div');el.className='ex box';el.innerHTML='<h3>Title</h3><p>Write here.</p>';el.style.width='300px';el.style.height='150px'}
+ else{el=document.createElement('div');el.className='kp box';el.innerHTML='<h3>Title</h3><p style="color:#fff">Write here.</p>';el.style.width='300px';el.style.height='150px'}
+ el.classList.add('blk');el.style.position='absolute';el.style.margin='0';el.style.left=(90+off)+'px';el.style.top=(y0+off)+'px';
+ p.appendChild(el);editable(el);if(el.classList.contains('slot'))slot(el);select(el);commit();
+}
+function allText(el,fn){fn(el);el.querySelectorAll('*').forEach(fn)}
+document.querySelector('.tools').addEventListener('mousedown',function(e){if(e.target.tagName!=='INPUT')e.preventDefault()});
+document.querySelector('.tools').addEventListener('click',function(e){
+ var a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+ if(/^(heading|text|image|box|color)$/.test(a)){addEl(a);return}
+ if(!sel)return;var el=sel,p=el.parentElement;
+ if(a==='del'){desel();el.remove()}
+ else if(a==='dup'){var c=el.cloneNode(true);c.querySelectorAll('.x,.sel').forEach(rm);c.style.left=(el.offsetLeft+18)+'px';c.style.top=(el.offsetTop+18)+'px';el.after(c);editable(c);if(c.classList.contains('slot'))slot(c);select(c)}
+ else if(a==='front'){p.appendChild(el);place()}
+ else if(a==='back'){var d=p.querySelector('.deco');p.insertBefore(el,d?d.nextSibling:p.firstChild)}
+ else if(a==='fm'||a==='fp'){if(el.classList.contains('slot'))return;var f=a==='fp'?1.1:.9;var els=[el].concat([].slice.call(el.querySelectorAll('*'))),sz=els.map(function(x){return parseFloat(getComputedStyle(x).fontSize)});els.forEach(function(x,i){x.style.fontSize=Math.round(sz[i]*f*10)/10+'px'})}
+ commit();
+});
+document.getElementById('fill').addEventListener('input',function(e){if(sel)sel.style.background=e.target.value});
+document.getElementById('fill').addEventListener('change',commit);
+document.getElementById('tcol').addEventListener('change',commit);
+document.getElementById('tcol').addEventListener('input',function(e){if(sel)allText(sel,function(x){x.style.color=e.target.value})});
+/* history */
+function serialize(){var out=[];pages().forEach(function(p){var c=p.cloneNode(true);c.querySelectorAll('.deco,.foot,.sel,.x,input').forEach(rm);c.classList.remove('cur');c.querySelectorAll('.pic').forEach(function(e){e.style.backgroundImage=''});out.push(c.outerHTML)});return out.join('\u0001')}
+function btns(){document.getElementById('undo').disabled=hi<=0;document.getElementById('redo').disabled=hi>=hist.length-1}
+function commit(){if(busy)return;var st=serialize();if(hist[hi]===st)return;hist=hist.slice(0,hi+1);hist.push(st);if(hist.length>40)hist.shift();hi=hist.length-1;btns()}
+function restore(st){
+ busy=true;var y=scrollY,ci=cur?[].indexOf.call(pages(),cur):0;desel();
+ wrap.querySelectorAll('.pbar,.page').forEach(rm);
+ st.split('\u0001').forEach(function(h){wrap.insertAdjacentHTML('beforeend',h)});
+ pages().forEach(function(p){p.querySelectorAll('.pic').forEach(function(e){var u=IMG[e.dataset.img];if(u)e.style.backgroundImage='url("'+u+'")';else e.remove()});setup(p)});
+ var ps=pages();cur=ps[Math.max(0,Math.min(ci,ps.length-1))];if(cur)cur.classList.add('cur');
+ scrollTo(0,y);busy=false;btns();
+}
+function undo(){if(hi>0){hi--;restore(hist[hi])}}
+function redo(){if(hi<hist.length-1){hi++;restore(hist[hi])}}
+wrap.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(commit,600)});
+wrap.addEventListener('focusout',function(){clearTimeout(tm);setTimeout(commit,0)});
+['undo','redo'].forEach(function(id){var b=document.getElementById(id);b.addEventListener('mousedown',function(e){e.preventDefault()});b.onclick=function(){clearTimeout(tm);commit();if(id==='undo')undo();else redo()}});
+/* pages */
+function renumber(){
+ var ps=pages(),first={},last={};
+ ps.forEach(function(p,i){
+  var n=i+1,f=p.querySelector('.foot b');if(f)f.textContent=n;
+  var k=p.dataset.sec;if(k){if(!first[k])first[k]=n;last[k]=n}
+  var b=p.previousElementSibling;
+  if(b&&b.classList.contains('pbar')){b.querySelector('span').textContent='Page '+n+(p.dataset.name?' · '+p.dataset.name:'')+' · A4';b.querySelector('.sv').textContent='Save page '+n+' as PNG'}
+ });
+ document.querySelectorAll('.tocrow[data-sec]').forEach(function(r){
+  var k=r.dataset.sec,b=r.querySelector('b');if(!first[k]){b.textContent='–';return}
+  var t=first[k]==last[k]?String(first[k]):first[k]+'–'+last[k];b.textContent=t;b.className=t.length>3?'sm':'';
+ });
+}
+function setup(p){
+ p.querySelectorAll('.deco,.foot,.sel').forEach(rm);
+ editable(p);
+ p.querySelectorAll('.slot').forEach(slot);
+ deco(p);
+ var f=document.createElement('div');f.className='foot';f.innerHTML='<span contenteditable="true">Physics · Motion in One Dimension</span><b></b>';p.appendChild(f);
+ var b=document.createElement('div');b.className='pbar';b.innerHTML='<span></span><div><button class="sv"></button><button class="dp alt">Duplicate page</button><button class="dl">Delete</button></div>';
+ b.querySelector('.sv').onclick=function(){save(p)};
+ b.querySelector('.dp').onclick=function(){
+  desel();
+  var hh=0;p.querySelectorAll('.tb:not(.tdef)').forEach(function(e){hh=Math.max(hh,e.offsetTop+e.offsetHeight)});
+  hh=hh?hh+14-78:0;
+  var c=p.cloneNode(true);
+  c.classList.remove('cur');
+  c.querySelectorAll('.deco,.foot,.sel,.pic,.x,.tb').forEach(rm);
+  c.querySelectorAll('.slot').forEach(function(e){e.classList.remove('has')});
+  var bl=[].slice.call(c.querySelectorAll('.blk'));
+  bl.forEach(function(e){e.style.top=(parseFloat(e.style.top)-hh)+'px'});
+  var sl=c.querySelectorAll('.slot');
+  if(hh&&sl.length===1){var s0=sl[0],st=parseFloat(s0.style.top);bl.forEach(function(e){if(e!==s0&&parseFloat(e.style.top)>st)e.style.top=(parseFloat(e.style.top)+hh)+'px'});s0.style.height=(parseFloat(s0.style.height)+hh)+'px'}
+  p.after(c);setup(c);renumber();commit();c.previousElementSibling.scrollIntoView({behavior:'smooth'});
+ };
+ b.querySelector('.dl').onclick=function(){if(pages().length<2)return;if(confirm('Delete this page?')){desel();b.remove();p.remove();renumber();commit()}};
+ if(p.classList.contains('cover'))b.querySelector('.dp').remove();
+ p.before(b);renumber();
+}
+function fit(){wrap.style.zoom=Math.min(1,(innerWidth-16)/794)}
+async function save(p){
+ desel();var n=[].indexOf.call(pages(),p)+1,z=wrap.style.zoom;wrap.style.zoom=1;document.body.classList.add('exporting');
+ try{await document.fonts.ready;
+  var c=await html2canvas(p,{scale:2480/794,useCORS:true,backgroundColor:'#F7FAFF',width:794,height:1123,scrollX:0,scrollY:-scrollY});
+  var a=document.createElement('a');a.download='portfolio-page-'+n+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+ }catch(e){alert('Could not save the image. Open this file in Chrome or Edge and try again.')}
+ document.body.classList.remove('exporting');wrap.style.zoom=z;
+}
+document.getElementById('all').onclick=async function(){
+ var ps=[].slice.call(pages());for(var i=0;i<ps.length;i++){await save(ps[i]);await new Promise(function(r){setTimeout(r,600)})}
+};
+document.getElementById('addp').onclick=function(){
+ var s=document.createElement('section');s.className='page';s.dataset.c='#2F5BFF';s.style.cssText='--c:#2F5BFF;--t:#E6ECFF';
+ s.innerHTML='<div class="head"><div><h2>New page title</h2><p class="sub">Subtitle</p></div></div><p>Write your text here.</p><div class="slot" style="height:520px"><span>+ Add an image</span></div><p class="cap">Caption</p>';
+ wrap.appendChild(s);var z=wrap.style.zoom;wrap.style.zoom=1;flatten(s);wrap.style.zoom=z;setup(s);commit();s.scrollIntoView({behavior:'smooth'});
+};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+ wrap.style.zoom=1;
+ pages().forEach(flatten);
+ pages().forEach(setup);
+ cur=pages()[0];commit();fit();addEventListener('resize',fit);
+});
+</script>
+</body>
+</html>
